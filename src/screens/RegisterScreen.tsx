@@ -28,6 +28,11 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({ onNavigate }) =>
       alert(error.message);
       return;
     }
+    if (data.user && data.user.identities?.length === 0) {
+      alert('Email ini sudah terdaftar. Silakan masuk.');
+      onNavigate('masuk');
+      return;
+    }
     if (!data.session) {
       alert('Cek emailmu untuk konfirmasi akun, lalu masuk.');
       onNavigate('masuk');
